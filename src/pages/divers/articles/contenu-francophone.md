@@ -2,6 +2,8 @@
 title: Pourquoi du contenu francophone ?
 created: 2021-12-27
 updated: 2021-12-27
+color: "#5b8cff"
+shape: "Fr"
 ---
 
 Ce site est exclusivement rédigé en français, à l'exception de certains termes qui seront expliqués via le glossaire ainsi que le code quand j'en fournirai.

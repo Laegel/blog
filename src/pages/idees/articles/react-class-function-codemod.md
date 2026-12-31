@@ -2,6 +2,8 @@
 title: "React: Class to Functional"
 created: 2022-04-02
 updated: 2022-04-02
+color: "#3cc8ff"
+shape: "atom"
 ---
 
 Voici [ma toute première extension VS Code](https://marketplace.visualstudio.com/items?itemName=Laegel.react-class-to-functional) : un codemod qui transforme un composant React avec la syntaxe classe vers la syntaxe fonctionnelle.

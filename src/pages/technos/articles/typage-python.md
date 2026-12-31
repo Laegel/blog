@@ -2,6 +2,8 @@
 title: Introduction au typage dans Python
 created: 2022-02-07
 updated: 2022-02-07
+color: "#ffc93c"
+shape: "Py"
 series: Le typage dans Python
 tags: python, dx
 ---

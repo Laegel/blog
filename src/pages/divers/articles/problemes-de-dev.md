@@ -2,6 +2,8 @@
 title: "Problèmes de dév"
 created: 2023-02-12
 updated: 2023-02-12
+color: "#ff6a3c"
+shape: "!?"
 ---
 
 ## Constat

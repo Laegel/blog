@@ -1,13 +1,12 @@
 /** @type {import('next').NextConfig} */
 
-const WindiCSSWebpackPlugin = require("windicss-webpack-plugin");
+// The site lives at laegel.github.io/blog. Set to "" when it has its own domain again.
+const basePath = "/blog";
 
 const nextConfig = {
+  basePath,
+  env: { BASE_PATH: basePath },
   reactStrictMode: true,
-  webpack(config) {
-    config.plugins.push(new WindiCSSWebpackPlugin());
-    return config;
-  },
 };
 
 module.exports = nextConfig;

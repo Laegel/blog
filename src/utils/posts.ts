@@ -4,7 +4,8 @@ import { cwd } from "process";
 import { safeLoadFront } from "yaml-front-matter";
 import strip from "remove-markdown";
 
-import type { PostMeta } from "@/types";
+import type { Post, PostMeta } from "@/types";
+import { projects } from "@/projects";
 import { toFrenchFormat } from "./date";
 import { render } from "@/markdown";
 
@@ -30,7 +31,18 @@ export const grabPostsFromServer = async (path: string) => {
   );
 };
 
-export const grabPostFromServer = async (path: string) => {
+export const grabAllPosts = async () =>
+  (
+    await Promise.all(
+      ["technos", "idees", "divers"].map((category) =>
+        grabPostsFromServer(`/pages/${category}/articles`)
+      )
+    )
+  )
+    .flat()
+    .sort((post1, post2) => post2.sortKey - post1.sortKey);
+
+export const grabPostFromServer = async (path: string): Promise<Post> => {
   const absolutePath = await fs.realpath(cwd() + "/src" + path);
 
   return {
@@ -39,18 +51,29 @@ export const grabPostFromServer = async (path: string) => {
   };
 };
 
-export const readPostFromServer = async (path: string) => {
-  // const absolutePath = await fs.realpath(cwd() + "/src" + path);
+export const readPostFromServer = async (path: string): Promise<PostMeta> => {
   const { __content, ...meta } = safeLoadFront(
     await fs.readFile(path, { encoding: "utf-8" })
   );
 
+  const project = projects.find(({ id }) => id === meta.project);
+  if (meta.project && !project) {
+    throw new Error(`${path}: unknown project "${meta.project}"`);
+  }
+  const color = "color" in meta ? meta.color : project?.color ?? "#2fe39a";
+  if (!/^#[0-9a-f]{6}$/i.test(color)) {
+    throw new Error(`${path}: write the colour in quotes, like color: "#2fe39a"`);
+  }
+
   return {
-    ...meta,
+    title: meta.title,
+    project: project?.id ?? null,
+    color,
+    shape: String(meta.shape ?? project?.shape ?? meta.title[0]),
     path: path.split("/").slice(-3).join("/").replace(".md", ""),
-    excerpt: strip(__content).substring(0, 90),
+    excerpt: meta.description ?? strip(__content).substring(0, 90) + "...",
     created: toFrenchFormat(meta.created),
-    updated: meta.updated ? toFrenchFormat(meta.updated) : undefined,
+    updated: meta.updated ? toFrenchFormat(meta.updated) : null,
     sortKey: meta.created.getTime(),
-  } as PostMeta;
+  };
 };

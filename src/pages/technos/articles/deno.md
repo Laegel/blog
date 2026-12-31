@@ -2,6 +2,8 @@
 title: Deno
 created: 2021-12-27
 updated: 2021-12-27
+color: "#7ee0ff"
+shape: "D"
 image: deno.svg
 image_width: 200
 ---

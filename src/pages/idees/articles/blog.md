@@ -2,6 +2,8 @@
 title: Ce blog
 created: 2021-12-27
 updated: 2021-12-27
+color: "#a45cff"
+shape: "L"
 ---
 
 J'inaugure ce blog avec un tout premier projet : lui-même !
