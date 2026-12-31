@@ -81,6 +81,6 @@ export const projects: Project[] = [
         ))}
       </div>
     ),
-    soon: ["Écrire son propre lanceur Steam"],
+    soon: [],
   },
 ];

@@ -60,4 +60,4 @@ Il s'est aussi trompé, deux fois. En pleine partie, il m'a annoncé 24 images p
 
 ## La suite
 
-Depuis, j'ai ajouté un bouton « Play in VR » dans Steamglass, mon propre lanceur Steam. J'en parlerai dans un prochain article.
+Depuis, j'ai ajouté un bouton « Play in VR » dans Steamglass, mon propre lanceur Steam. [Je raconte tout ici](/technos/articles/steamglass).
