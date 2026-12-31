@@ -247,7 +247,7 @@ export const startBoard = (canvas: HTMLCanvasElement) => {
     }
     gl.viewport(0, 0, width, height);
 
-    const narrow = box.width < 760;
+    const narrow = window.matchMedia("(max-width: 720px)").matches; // same limit as globals.css
     const aspect = width / height;
     const zoom = narrow ? 0.036 * aspect : Math.min(0.043, (box.width < 1100 ? 0.022 : 0.03) * aspect);
     // On phones the board sits above the text, 250px from the top.
