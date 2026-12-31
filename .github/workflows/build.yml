@@ -3,24 +3,40 @@ on:
   push:
     branches:
       - "main"
+  workflow_dispatch:
+
+concurrency: pages
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
         with:
-          node-version: 18
+          node-version: 26
+          cache: npm
 
-      - uses: actions/checkout@v2
+      - run: npm ci
 
-      - name: Build
-        run: npm i && ./build.sh
+      - run: npm run build
 
-      - name: deploy docs
-        uses: appleboy/gh-pages-action@v0.0.2
+      - uses: actions/upload-pages-artifact@v5
         with:
-          username: ${{ secrets.USERNAME }}
-          password: ${{ secrets.PASSWORD }}
-          remote_url: https://github.com/Laegel/blog.git
-          target_branch: release
-          target_directory: docs
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
