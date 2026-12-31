@@ -249,9 +249,9 @@ export const startBoard = (canvas: HTMLCanvasElement) => {
 
     const narrow = box.width < 760;
     const aspect = width / height;
-    const zoom = narrow ? 0.036 * aspect : Math.min(0.043, 0.03 * aspect);
+    const zoom = narrow ? 0.036 * aspect : Math.min(0.043, (box.width < 1100 ? 0.022 : 0.03) * aspect);
     // On phones the board sits above the text, 250px from the top.
-    const offset = narrow ? [0, 1 - 500 / box.height] : [0.42, 0.02];
+    const offset = narrow ? [0, 1 - 500 / box.height] : [box.width < 1100 ? 0.5 : 0.42, 0.02];
 
     // Find the tile under the pointer: undo the camera's rotation, halfway up the shapes.
     const mx = mouse && !calm.matches ? ((mouse.x - box.x) / box.width) * 2 - 1 : 0;
